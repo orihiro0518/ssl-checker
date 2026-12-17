@@ -12,14 +12,28 @@
 .site-header{background:var(--panel);border-bottom:1px solid var(--line)}.site-nav{max-width:820px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.site-brand{font-weight:800;letter-spacing:.06em;text-decoration:none;font-size:17px}.nav-links{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}.nav-links a{text-decoration:none;color:var(--muted);font-weight:600}.nav-links a:hover,.nav-links a:focus-visible{color:var(--ink);text-decoration:underline}.nav-links [aria-current]{color:var(--ink);font-weight:800}.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:15px}.related-grid a{display:block;padding:14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--bg)}.related-grid a:hover,.related-grid a:focus-visible{border-color:var(--blue)}.related-grid strong{display:block;font-size:14px}.related-grid small{display:block;margin-top:4px}.site-footer-links{margin-top:12px}.site-footer-links a{margin:0 6px}@media(max-width:450px){.site-nav{gap:8px}.nav-links{gap:8px 12px}.related-grid{grid-template-columns:1fr}}
 .view-picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0;padding:0;border:0;min-width:0}.view-picker legend{font-size:13px;font-weight:700;margin-bottom:6px}.view-options{display:inline-flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px}.view-options label{position:relative;cursor:pointer}.view-options input{position:absolute;opacity:0;width:1px;height:1px;padding:0}.view-options span{display:block;padding:7px 16px;border-radius:7px;font-size:13px;color:var(--muted)}.view-options input:checked+span{background:var(--blue);color:#fff}.view-options input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}.compact-fields dd{font-weight:650}.compact-fields dd:first-of-type{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
 .input-help{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.input-help small:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}#domain{font:inherit;padding:12px;flex:1;min-width:0;resize:vertical;min-height:126px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}#form{align-items:flex-start}#form button{min-height:49px;white-space:nowrap}.batch-detail{margin:22px 0;overflow-wrap:anywhere}.batch-detail+.batch-detail{border-top:2px solid var(--line);padding-top:8px}.table-wrap{overflow-x:auto}.result-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;table-layout:fixed;min-width:510px}.result-table th,.result-table td{border-bottom:1px solid var(--line);padding:12px 8px;vertical-align:top;overflow-wrap:anywhere}.result-table th{color:var(--muted);font-size:12px}.result-table th:nth-child(1){width:30%}.result-table th:nth-child(2){width:39%}.result-table th:nth-child(3){width:31%}.result-table td:nth-child(2){font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}.result-table tbody tr:last-child td{border-bottom:0}.result-table td[colspan]{font-family:inherit}.batch-note{font-size:12px}@media(max-width:450px){#form{align-items:stretch}.result-table{min-width:0;font-size:12px}.result-table th,.result-table td{padding:9px 5px}.result-table td:nth-child(2){font-size:11px}}
+.domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;width:100%}.domain-row{display:flex;align-items:center;gap:8px;min-width:0}.domain-number{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:20px}.domain-input{width:100%;font-size:16px;padding:10px 12px}.domain-input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}#form{display:flex;flex-direction:column;align-items:stretch;gap:12px}.batch-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}#clear-domains{color:var(--ink);background:var(--bg);border:1px solid var(--line)}@media(max-width:600px){.domain-grid{grid-template-columns:1fr;gap:8px}.batch-actions>*{flex:1}}
 </style></head>
 <body><header class="site-header"><div class="site-nav"><a class="site-brand" href="https://orivector.jp/">ORIVECTOR</a><nav class="nav-links" aria-label="ORIVECTOR サイトメニュー"><a href="https://orivector.jp/">HOME</a><a href="https://orivector.jp/aws-study/">AWS（CLF）</a><a href="https://orivector.jp/network-specialist-study/">ネスペ</a><a href="https://orivector.jp/toeic-study/">TOEIC</a><a href="https://orivector.jp/roadmap/">学習ロードマップ</a><a href="https://orivector.jp/blog/">ブログ</a><a href="https://orivector.jp/about/">運営者情報</a><span aria-current="page">SSL確認</span></nav></div></header><main>
 <div class="brand">ORIVECTOR / NETWORK TOOLS / TLS</div>
 <h1>SSL Certificate Checker</h1>
 <p>最大10ドメインのサーバ証明書を一括確認できます。シリアル番号や有効期限をまとめて比較しましょう。</p>
-<section><label for="domain">確認するドメイン（最大10件）</label>
-<form id="form"><textarea id="domain" name="domain" rows="5" placeholder="www.google.com&#10;www.yahoo.co.jp&#10;orivector.jp" required maxlength="3100" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="domain-help domain-count"></textarea><button id="submit" type="submit">一括確認</button></form>
-<div class="input-help"><small id="domain-help">改行・カンマ・空白区切りで入力できます。公開IPv4・HTTPS 443ポートのみ対応。</small><small id="domain-count" aria-live="polite">0 / 10 件</small></div>
+<section><h2 id="domain-heading">確認するドメイン（最大10件）</h2>
+<form id="form" aria-labelledby="domain-heading" aria-describedby="domain-help domain-count">
+<div class="domain-grid">
+<label class="domain-row" for="domain-1"><span class="domain-number">01</span><input id="domain-1" name="domain" class="domain-input" type="text" placeholder="www.google.com" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 1"></label>
+<label class="domain-row" for="domain-2"><span class="domain-number">02</span><input id="domain-2" name="domain" class="domain-input" type="text" placeholder="www.yahoo.co.jp" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 2"></label>
+<label class="domain-row" for="domain-3"><span class="domain-number">03</span><input id="domain-3" name="domain" class="domain-input" type="text" placeholder="orivector.jp" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 3"></label>
+<label class="domain-row" for="domain-4"><span class="domain-number">04</span><input id="domain-4" name="domain" class="domain-input" type="text" placeholder="ドメインを入力" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 4"></label>
+<label class="domain-row" for="domain-5"><span class="domain-number">05</span><input id="domain-5" name="domain" class="domain-input" type="text" placeholder="ドメインを入力" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 5"></label>
+<label class="domain-row" for="domain-6"><span class="domain-number">06</span><input id="domain-6" name="domain" class="domain-input" type="text" placeholder="ドメインを入力" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 6"></label>
+<label class="domain-row" for="domain-7"><span class="domain-number">07</span><input id="domain-7" name="domain" class="domain-input" type="text" placeholder="ドメインを入力" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 7"></label>
+<label class="domain-row" for="domain-8"><span class="domain-number">08</span><input id="domain-8" name="domain" class="domain-input" type="text" placeholder="ドメインを入力" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 8"></label>
+<label class="domain-row" for="domain-9"><span class="domain-number">09</span><input id="domain-9" name="domain" class="domain-input" type="text" placeholder="ドメインを入力" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 9"></label>
+<label class="domain-row" for="domain-10"><span class="domain-number">10</span><input id="domain-10" name="domain" class="domain-input" type="text" placeholder="ドメインを入力" maxlength="300" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="ドメイン 10"></label>
+</div>
+<div class="input-help"><small id="domain-help">1欄につき1ドメイン。空欄はスキップします。公開IPv4・HTTPS 443ポートのみ対応。</small><small id="domain-count" aria-live="polite">0 / 10 件</small></div>
+<div class="batch-actions"><button id="clear-domains" type="button">全てクリア</button><button id="submit" type="submit">一括確認</button></div></form>
 <fieldset class="view-picker"><legend>表示形式</legend><div class="view-options"><label><input type="radio" name="viewMode" value="detail" checked><span>詳細表示</span></label><label><input type="radio" name="viewMode" value="compact"><span>簡易表示</span></label></div></fieldset>
 <p id="message" role="status" aria-live="polite"></p></section>
 <div id="results" hidden>
@@ -54,13 +68,38 @@ function applyViewMode(){
 document.querySelectorAll('input[name="viewMode"]').forEach(input=>input.addEventListener('change',applyViewMode));
 applyViewMode();
 const LIMIT=10, CONCURRENCY=4;
-const parseDomains=value=>value.trim().split(/[\s,，、]+/u).filter(Boolean);
+const domainInputs=Array.from(document.querySelectorAll('.domain-input'));
+const readDomains=()=>domainInputs.map(input=>input.value.trim()).filter(Boolean);
 function updateCount(){
- const n=parseDomains($('domain').value).length;
- $('domain-count').textContent=n+' / '+LIMIT+' 件';
- $('domain-count').className=n>LIMIT?'warning':'';
+ $('domain-count').textContent=readDomains().length+' / '+LIMIT+' 件';
 }
-$('domain').addEventListener('input',updateCount);
+domainInputs.forEach((input,index)=>{
+ input.addEventListener('input',updateCount);
+ input.addEventListener('paste',event=>{
+  const values=(event.clipboardData?.getData('text')||'').trim().split(/[\s,，、]+/u).filter(Boolean);
+  if(values.length<2)return;
+  event.preventDefault();
+  if(values.length>domainInputs.length-index||values.some(value=>value.length>300)){
+   $('message').className='warning';$('message').textContent='貼り付けるドメインが残りの入力欄数または文字数を超えています。';return;
+  }
+  if(domainInputs.slice(index,index+values.length).some(field=>field.value.trim())){
+   $('message').className='warning';$('message').textContent='一括貼り付けは空の入力欄に行ってください。';return;
+  }
+  values.forEach((value,i)=>{domainInputs[index+i].value=value;});
+  $('message').textContent='';$('message').className='';
+  updateCount();
+ });
+});
+$('clear-domains').addEventListener('click',()=>{
+ domainInputs.forEach(input=>{input.value='';});
+ updateCount();$('message').textContent='';$('message').className='';
+ $('results').hidden=true;$('detail-view').replaceChildren();$('compact-rows').replaceChildren();
+ domainInputs[0].focus();
+});
+function setBusy(busy){
+ $('submit').disabled=busy;$('clear-domains').disabled=busy;
+ domainInputs.forEach(input=>{input.disabled=busy;});
+}
 updateCount();
 function node(tag,value,className){
  const el=document.createElement(tag);
@@ -140,11 +179,11 @@ async function checkDomain(domain){
 $('form').addEventListener('submit',async e=>{
  e.preventDefault();
  if($('submit').disabled)return;
- const domains=parseDomains($('domain').value);
+ const domains=readDomains();
  if(!domains.length||domains.length>LIMIT||domains.some(d=>d.length>300)){
   $('message').className='warning';$('message').textContent='1〜10件のドメインを入力してください（1件300文字以内）。';return;
  }
- $('submit').disabled=true;$('domain').disabled=true;
+ setBusy(true);
  $('message').className='';
  $('detail-view').replaceChildren();$('compact-rows').replaceChildren();
  const slots=domains.map(initResult);
@@ -165,6 +204,6 @@ $('form').addEventListener('submit',async e=>{
   await Promise.all(Array.from({length:Math.min(CONCURRENCY,slots.length)},worker));
   $('message').textContent='確認完了：'+success+' / '+domains.length+' 件取得'+(success<domains.length?'（'+(domains.length-success)+' 件エラー）':'');
   $('message').className=success===domains.length?'good':'warning';
- }finally{$('submit').disabled=false;$('domain').disabled=false;}
+ }finally{setBusy(false);}
 });
 </script></body></html>
